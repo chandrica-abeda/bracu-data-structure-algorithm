@@ -1,0 +1,123 @@
+#Task_1
+
+
+class keyIndex:
+    def __init__(self, a):
+        self.a = a
+        self.start = self.min()
+        self.end = self.max()
+        self.diff = self.end - self.start + 1
+        self.k = [0] * (self.diff)
+        self.make_index()
+
+    def max(self):
+        maximum = self.a[0]
+        for num in self.a:
+            if num > maximum:
+                maximum = num
+        return maximum
+
+    def min(self):
+        minimum = self.a[0]
+        for num in self.a:
+            if num < minimum:
+                minimum = num
+        return minimum
+        
+    def make_index(self):
+      a = self.a
+      for num in a:
+        self.k[num - self.start] += 1
+
+    def search(self, val):
+        if val < self.start or val > self.end:
+            return False
+        else:
+          if self.k[val - self.start] != 0:
+            return True
+          else:
+            return False
+
+    def sort(self):
+        i = 0
+        rv = []
+        for num in self.k:
+            for num2 in range(num):
+                rv.append(self.start + i)
+            i += 1
+        return rv
+
+
+a = [-1, 0, -2, 1, 1, 2, 2, 3, 5, 8, 9]
+myList = keyIndex(a)
+print(myList.search(-2))
+print(myList.search(-1))
+print(myList.search(12))
+print(myList.search(2))
+print(myList.search(17))
+print(myList.search(9))
+print(myList.sort())
+
+
+
+#Task_2
+
+
+class HashTable:
+    
+    def __init__(self, a):
+        self.table = []
+        
+        for i in range(9):
+            self.table.append([])
+        
+        for val in a:
+            self.table[self.hash(val)].append(val)
+
+    def hash(self, val):
+        consonants = 0
+        sum_digits = 0
+        
+        for v in val:
+            consonant = False
+            continue_to_outter = False
+            
+            for c in 'AEIOU':
+                if v == c:
+                    continue_to_outter = True
+            
+            if continue_to_outter:
+                continue
+
+            for c in 'BCDFGHJKLMNPQRSTVWXYZ':
+                if c == v:
+                    consonant = True
+                    consonants += 1
+                    break
+            if not consonant:
+                sum_digits += int(v)
+
+        return (consonants * 24 + sum_digits) % 9
+
+    def search(self, val):
+        bucket = self.table[self.hash(val)]
+        for bucket_val in bucket:
+            if bucket_val == val:
+                return True
+        return False
+
+
+if __name__ == '__main__':
+    ht = HashTable(['ST1E89B8A32', 'KEROQJ2412L', 'WEKRKRJWER', '283592538293',
+                    '2KOIPJR23R8', 'R3RJIJ83R89', '2349JREWORI', 'WEKJRLKWERJKR',
+                    'WERKWJERK124E'])
+
+    # Collision check without linear probing
+    print(ht.search('2KOIPJR23R8B'))
+
+    # Collision check with Linear probing
+    print(ht.search('DDDKOIPJR23R8'))
+
+    # Regular search
+    print(ht.search('2KOIPJR23R8'))
+

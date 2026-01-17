@@ -1,0 +1,186 @@
+#CSE_220
+#Lab_06
+#Searching and sorting
+
+#Task 1
+
+def selection_sort(a):
+  for i in range(len(a)-1):
+    minm = i
+    for j in range(i+1,len(a)-1):
+      if a[j] < a[minm]:
+        minm = j
+    (a[i], a[minm]) = (a[minm], a[i])
+
+
+list1 = [5,7,9,6,-7,3]
+selection_sort(list1)
+print('Array sorted using selection sort:')
+print(list1)
+
+
+#Task2
+
+def insertion_sort(a):
+  for i in range(len(a)):
+    key1= a[i]
+    j= i-1
+    while j>=0 and key1<a[j]:
+      a[j+1] = a[j]
+      j-=1
+    a[j+1] = key1
+        
+       
+
+list1 = [-2, 45, 0, 11, -9]
+insertion_sort(list1)
+print('Array sorted using insertion sort:')
+print(list1)
+
+
+
+##Task_3&4
+
+class Node:
+    def __init__(self, e, n):
+        self.element = e
+        self.next = n
+
+class MyList:
+    def __init__(self, a=None):
+        self.head = None
+        next = None
+        
+        if a == None:
+            self.head = None
+        
+        elif isinstance(a, list):
+            self.head = None
+            tail = None
+
+            for i in a:
+                n = Node(i, None)
+                if self.head is None:
+                    self.head = n
+                    tail = n
+                else:
+                    tail.next = n
+                    tail = n
+
+        elif isinstance(a, MyList):
+            self.head = None
+            tail = None
+            a.head = temp
+
+            while temp != None:
+                n = Node(temp.element, None)
+
+                if self.head is None:
+                    self.head = n
+                    tail = n
+                else:
+                    tail.next = n
+                    tail = n
+                    
+                temp = temp.next
+        else:
+          print("Wrong datatype passed in the constructor so creating an empty MyList")
+          self.head = None
+          next = None
+
+    def showList(self):
+        n = self.head
+        while n is not None:
+            print(n.element, end=' ')
+            n = n.next
+        print()
+
+#Task_3
+
+    def bubble_sortList(self):
+        if self.head is None or self.head.next is None:
+            return self
+        prev = self.head
+        n = self.head.next
+        while n is not None:
+            if prev.element > n.element:
+                temp = prev.element
+                prev.element = n.element
+                n.element = temp
+            else:
+                n = n.next
+
+        head = self.head
+        self.head = self.head.next
+        self.bubble_sortList()
+        self.head = head
+        return self
+
+ #Task_4
+
+    def selection_sortList(self):
+      temp = self.head
+      n = temp.next
+      
+      while self.head.next is not None:
+        while n is not None:
+          if temp.element > n.element:
+             n.element, temp.element = temp.element, n.element
+          n = n.next
+        temp = temp.next
+        n = temp.next
+
+
+
+if __name__ == "__main__":
+    l1 = MyList([-2, 45, 0, 11, -9])
+    l = MyList([-2, 45, 0, 11, -9])
+    
+    l1.showList()
+    l2.showList()
+    print("Sort:", end=" ")
+    l1.bubble_sortList().showList()
+    l2.selection_sortList().showList()
+
+#Task_6
+
+def binary_search(a, low, high, x):
+  if high >= low:
+    mid = (high + low) // 2
+    if a[mid] == x:
+      return mid
+    elif a[mid] > x:
+      return binary_search(a, low, mid - 1, x)
+    else:
+      return binary_search(a, mid + 1, high, x)
+  else:
+    return "not available"
+ 
+
+a = [ 2, 3, 4, 10, 40 ]
+
+print("Element at index", binary_search(a, 0, len(arr)-1, 2))
+print("Element at index", binary_search(a, 0, len(arr)-1, 1))
+
+
+#Task_7
+
+a = dict()
+
+def find_fibonacci(n):
+    if n<0:
+        print("Incorrect input")
+    elif n==0:
+        return 0
+    elif n==1:
+        return 1
+    else:
+        return find_fibonacci(n-1) + find_fibonacci(n-2)
+
+print(find_fibonacci(3))
+print(find_fibonacci(4))
+print(find_fibonacci(5))
+print(find_fibonacci(6))
+print(find_fibonacci(7))
+print(find_fibonacci(8))
+print(find_fibonacci(9))

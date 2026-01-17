@@ -1,0 +1,5 @@
+Percentage of odd parity: 14%
+Percentage of even parity: 28%
+Percentage of no parity: 57%
+Percentage of palindrome: 42%
+Percentage of non-palindrome: 42%
